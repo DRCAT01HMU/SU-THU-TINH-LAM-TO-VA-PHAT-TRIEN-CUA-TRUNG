@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm: SỰ THỤ TINH, LÀM TỔ VÀ PHÁT TRIỂN CỦA TRỨNG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+        }
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: rgba(0, 99, 177, 0.08); /* Semi-transparent medical blue */
+            pointer-events: none;
+            transform: rotate(-15deg);
+            z-index: 1000;
+            user-select: none;
+        }
+        .quiz-option input[type="radio"]:checked + label {
+            background-color: #e0f2fe; /* Light sky blue for selected */
+            border-color: #0ea5e9; /* Sky blue border */
+            color: #0369a1;
+        }
+        .correct-answer {
+            background-color: #dcfce7 !important; /* Green for correct */
+            border-color: #22c55e !important;
+            color: #15803d !important;
+        }
+        .wrong-answer {
+            background-color: #fee2e2 !important; /* Red for wrong */
+            border-color: #ef4444 !important;
+            color: #b91c1c !important;
+        }
+        .user-selected.wrong-answer {
+             text-decoration: line-through;
+        }
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.2);
+        }
+        .quiz-card {
+            transition: box-shadow 0.3s ease;
+        }
+         .quiz-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 99, 177, 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="watermark">TEAMDRCAT</div>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-8">
+            <p class="text-lg font-medium text-emerald-600 mb-4">✨ ÔN TẬP CÙNG TEAMDRCAT ✨</p>
+            <h1 class="text-3xl md:text-4xl font-bold text-sky-700">Trắc nghiệm kiến thức</h1>
+            <p class="text-lg text-gray-600 mt-2">SỰ THỤ TINH, LÀM TỔ VÀ PHÁT TRIỂN CỦA TRỨNG</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-6">
+            <!-- Questions will be dynamically inserted here -->
+        </main>
+
+        <div id="results-container" class="hidden mt-8 text-center bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+             <h2 id="score-text" class="text-2xl font-bold text-sky-800 mb-6"></h2>
+        </div>
+
+        <footer class="text-center mt-8">
+            <button id="submit-btn" class="btn-primary bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-10 rounded-full shadow-lg">Nộp bài</button>
+            <button id="retry-btn" class="hidden btn-primary bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-10 rounded-full shadow-lg">Làm lại</button>
+            <p class="mt-12 text-sm font-bold text-gray-500 tracking-wider">
+                DỮ LIỆU ĐƯỢC BIÊN SOẠN VÀ TỔNG HỢP BỞI TEAMDRCAT
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const quizData = [
+                // I. Câu hỏi mức độ nhớ lại
+                {
+                    question: "Hiện tượng thụ tinh thường xảy ra nhất ở vị trí nào:",
+                    options: [
+                        "Bề mặt buồng trứng, nơi noãn được phóng thích",
+                        "1/3 ngoài vòi tử cung",
+                        "1/3 giữa tai vòi tử cung",
+                        "1/3 trong tai vòi tử cung",
+                        "Trong buồng tử cung"
+                    ],
+                    answer: "1/3 ngoài vòi tử cung",
+                    explanation: "Đây là đoạn rộng nhất của vòi tử cung (đoạn bóng), nơi noãn và tinh trùng thường gặp nhau nhất."
+                },
+                {
+                    question: "Thời gian để trứng di chuyển vào buồng tử cung khoảng:",
+                    options: ["1 - 2 ngày", "3 - 4 ngày", "5 - 7 ngày", "10 ngày", "14 ngày"],
+                    answer: "3 - 4 ngày",
+                    explanation: "Trứng sau khi thụ tinh cần khoảng 3-4 ngày để di chuyển qua vòi tử cung vào đến buồng tử cung, trong quá trình này nó liên tục phân chia."
+                },
+                {
+                    question: "Thời điểm trứng làm tổ trong buồng tử cung tương ứng với diễn tiến nội tiết nào sau đây:",
+                    options: [
+                        "Trùng với thời điểm LH lên cao nhất",
+                        "Trùng với thời điểm FSH lên cao nhất",
+                        "Trùng với thời điểm nồng độ estrogen lên cao nhất",
+                        "Trùng với thời điểm nồng độ progestérone lên cao nhất",
+                        "Trùng với thời điểm nồng độ hCG lên cao nhất"
+                    ],
+                    answer: "Trùng với thời điểm nồng độ progestérone lên cao nhất",
+                    explanation: "Progesterone do hoàng thể tiết ra làm cho nội mạc tử cung phát triển dày lên, sung huyết và chế tiết, tạo điều kiện thuận lợi cho trứng làm tổ."
+                },
+                {
+                    question: "Khi trứng vào tới buồng tử cung và sẵn sàng để làm tổ thì nó đang ở giai đoạn:",
+                    options: ["Có 4 tế bào", "Có 8 tế bào", "Có 16 tế bào", "Phôi dâu", "Phôi nang"],
+                    answer: "Phôi nang",
+                    explanation: "Giai đoạn phôi nang (blastocyst) là giai đoạn trứng đã biệt hóa thành khối tế bào bên trong và lớp tế bào bên ngoài, sẵn sàng thoát khỏi màng trong suốt để làm tổ."
+                },
+                {
+                    question: "Sự phát triển của bào thai chia làm hai giai đoạn: giai đoạn phôi thai và giai đoạn thai nhi. Giai đoạn phôi thai kéo dài:",
+                    options: [
+                        "3 tuần lễ đầu sau thụ tinh",
+                        "Từ tuần thứ 3 đến tuần thứ 8 sau thụ tinh",
+                        "3 tháng đầu sau thụ tinh",
+                        "Cho đến khi nghe được tiếng tim thai",
+                        "Đến tuần lễ thứ 28 của thai kỳ"
+                    ],
+                    answer: "Từ tuần thứ 3 đến tuần thứ 8 sau thụ tinh",
+                    explanation: "Giai đoạn phôi thai là giai đoạn hình thành và biệt hóa các cơ quan chính của cơ thể, kéo dài từ tuần thứ 3 đến hết tuần thứ 8."
+                },
+                 {
+                    question: "Sự làm tổ của trứng ở nội mạc tử cung thường xảy ra vào khoảng:",
+                    options: ["2 ngày sau rụng trứng", "12 ngày sau rụng trứng", "2 ngày sau thụ tinh", "6 ngày sau thụ tinh", "12 ngày sau thụ tinh"],
+                    answer: "6 ngày sau thụ tinh",
+                    explanation: "Trứng làm tổ khoảng ngày 6-7 sau thụ tinh, tương ứng với ngày 20-22 của chu kỳ kinh 28 ngày."
+                },
+                {
+                    question: "Điểm cốt hóa ở đầu dưới xương đùi thai nhi bắt đầu xuất hiện vào thời điểm nào?",
+                    options: ["Tuần thứ 28", "Tuần thứ 32", "Tuần thứ 36", "Tuần thứ 38", "Tuần thứ 40"],
+                    answer: "Tuần thứ 36",
+                    explanation: "Sự xuất hiện điểm cốt hóa đầu dưới xương đùi là một dấu hiệu quan trọng để đánh giá sự trưởng thành của thai, thường xuất hiện vào tuần 36."
+                },
+                {
+                    question: "Trọng lượng trung bình của bánh nhau bình thường ở thai đủ tháng là:",
+                    options: ["100 g", "300 g", "500 g", "800 g", "1000 g"],
+                    answer: "500 g",
+                    explanation: "Bánh nhau đủ tháng nặng khoảng 500g, tương đương 1/6 trọng lượng thai nhi."
+                },
+                {
+                    question: "Tại bánh nhau, sự trao đổi O2 và CO2 giữa máu mẹ và máu thai chủ yếu được thực hiện qua cơ chế:",
+                    options: ["Khuếch tán đơn giản", "Khuếch tán gia tăng", "Vận chuyển chủ động", "Hiện tương thực bào", "Xuyên qua các tổn thương ở hàng rào gai nhau"],
+                    answer: "Khuếch tán đơn giản",
+                    explanation: "O2 và CO2 là các chất khí có trọng lượng phân tử nhỏ, dễ dàng khuếch tán qua hàng rào rau thai theo sự chênh lệch áp suất riêng phần."
+                },
+                {
+                    question: "Một chất có trọng lượng phân tử bao nhiêu thì có thể khuếch tán qua màng gai nhau dễ dàng?",
+                    options: ["Dưới 500", "1000 - 1500", "2000 - 3000", "5000", "Trên 10000"],
+                    answer: "Dưới 500",
+                    explanation: "Các chất có trọng lượng phân tử dưới 500 Dalton có thể dễ dàng đi qua màng nhau thai."
+                },
+                 {
+                    question: "Xác định loại kích thích tố không do nhau thai tiết ra là:",
+                    options: ["hCG", "Estriol", "Aldosteron", "Progestérone", "Prolactin"],
+                    answer: "Prolactin",
+                    explanation: "Prolactin chủ yếu do thùy trước tuyến yên của mẹ tiết ra, có vai trò trong việc sản xuất sữa."
+                },
+                {
+                    question: "Thai nhi thực hiện trao đổi chất với mẹ qua:",
+                    options: ["Tuần hoàn người mẹ", "Tuần hoàn thai nhi", "Tuần hoàn rau thai", "Tuần hoàn nước ối"],
+                    answer: "Tuần hoàn rau thai",
+                    explanation: "Tuần hoàn rau thai là hệ thống trung gian, nơi máu mẹ và máu con tiếp xúc gần nhau (nhưng không hòa lẫn) để trao đổi chất."
+                },
+                {
+                    question: "Tế bào sinh dục thường được gọi là:",
+                    options: ["Tinh tử", "Giao tử", "Hợp tử", "Tế bào sinh tinh", "Nguyên bào sinh dục"],
+                    answer: "Giao tử",
+                    explanation: "Giao tử là tên gọi chung cho tế bào sinh dục đực (tinh trùng) và cái (noãn)."
+                },
+                {
+                    question: "Mỗi loại giao tử đều chứa bộ nhiễm sắc thể:",
+                    options: ["Bộ nhiễm sắc thể lưỡng bội", "Bộ nhiễm sắc thể đơn bội", "Bộ nhiễm sắc thể tam bội", "Nhiễm sắc thể giống tế bào cơ thể", "A,B,C,D sai"],
+                    answer: "Bộ nhiễm sắc thể đơn bội",
+                    explanation: "Giao tử chứa bộ NST đơn bội (n) để khi kết hợp với giao tử khác sẽ tạo thành hợp tử có bộ NST lưỡng bội (2n) đặc trưng cho loài."
+                },
+                {
+                    question: "Sự sinh tinh bắt đầu vào lứa tuổi nào của nam giới:",
+                    options: ["Bắt đầu từ giai đoạn phôi", "Bắt đầu từ giai đoạn thai", "Bắt đầu từ tuổi dậy thì", "Khởi sự sau khi trẻ ra đời", "Khởi sự sau khi trẻ thôi bú mẹ"],
+                    answer: "Bắt đầu từ tuổi dậy thì",
+                    explanation: "Quá trình sinh tinh bắt đầu ở tuổi dậy thì dưới tác động của các hormone sinh dục nam và kéo dài suốt đời."
+                },
+                {
+                    question: "Sự sinh noãn bắt đầu vào lứa tuổi nào của người phụ nữ:",
+                    options: ["Khởi sự sau khi bé ra đời", "Khởi sự từ tuổi dậy thì", "Bắt đầu từ giai đoạn phôi", "Bắt đầu từ giai đoạn thai", "Khởi sự sau khi thôi bú sữa mẹ"],
+                    answer: "Bắt đầu từ giai đoạn thai",
+                    explanation: "Các noãn nguyên bào bắt đầu quá trình giảm phân từ trong bào thai nhưng dừng lại ở giai đoạn tiền kỳ I cho đến tuổi dậy thì."
+                },
+                {
+                    question: "Noãn chín bao gồm các cấu tạo sau đây, NGOẠI TRỪ:",
+                    options: ["Tế bào cơ trơn bọc quanh noãn", "Màng trong suốt bọc quanh noãn", "Nhiều ARN trong bào tương noãn", "Nhiều mucopolysacharide trong bào tương noãn", "Nhiều Phosphatase alkalin"],
+                    answer: "Tế bào cơ trơn bọc quanh noãn",
+                    explanation: "Noãn không có tế bào cơ trơn. Noãn được bao bọc bởi màng trong suốt và các tế bào hạt của nang noãn."
+                },
+                {
+                    question: "Cấu trúc nào sau đây không phải của tinh trùng?",
+                    options: ["Thế cực đầu", "Nhân ép chặt thành viên chứa bộ nhiễm sắc thể đơn bội", "Nhiều ty thể", "Nhiều hạt sắc tố melanin trong bào tương", "Nhiều men tác động cho sự thụ tinh"],
+                    answer: "Nhiều hạt sắc tố melanin trong bào tương",
+                    explanation: "Melanin là sắc tố da và không có trong cấu trúc của tinh trùng."
+                },
+                {
+                    question: "Chọn câu đúng nhất khi nói về nhiễm sắc thể giới tính của tinh trùng:",
+                    options: ["Chỉ có loại chứa nhiễm sắc thể giới tính X", "Có cả hai loại chứa nhiễm sắc thể giới tính X hoặc Y", "Chỉ có loại chứa nhiễm sắc thể giới tính Y", "Nhiễm sắc thể có thể phân chia được", "Nhiễm sắc thể lưỡng bội"],
+                    answer: "Có cả hai loại chứa nhiễm sắc thể giới tính X hoặc Y",
+                    explanation: "Trong quá trình giảm phân, nam giới (46, XY) tạo ra hai loại tinh trùng với tỉ lệ tương đương: tinh trùng mang NST X và tinh trùng mang NST Y."
+                },
+                {
+                    question: "Chọn câu đúng nhất khi nói về nhiễm sắc thể giới tính của noãn:",
+                    options: ["Có cả nhiễm sắc thể giới tính X và Y", "Chỉ có nhiễm sắc thể giới tính X", "Chỉ có nhiễm sắc thể giới tính Y", "Mang bộ nhiễm sắc thể lưỡng bội", "Nhiễm sắc thể có thể phân chia"],
+                    answer: "Chỉ có nhiễm sắc thể giới tính X",
+                    explanation: "Nữ giới (46, XX) chỉ tạo ra một loại noãn duy nhất mang NST giới tính X."
+                },
+                {
+                    question: "Sự thụ tinh thực chất là:",
+                    options: ["Sự đứng sát nhau của 2 nhân", "Sự hoà lẫn 2 bộ nhiễm sắc thể noãn và tinh trùng", "Sự phá vỡ hoàn toàn màng bọc noãn", "Sự hoà trộn bào tương noãn và bào tương tinh trùng", "Sự đẩy nhau giữa 2 nhân"],
+                    answer: "Sự hoà trộn bào tương noãn và bào tương tinh trùng",
+                    explanation: "Thụ tinh là quá trình hợp nhất giữa giao tử đực (tinh trùng) và giao tử cái (noãn) để tạo thành hợp tử, bắt đầu bằng sự hòa màng và trộn lẫn bào tương."
+                },
+                {
+                    question: "Kết quả của sự thụ tinh là các điểm sau đây, ngoại trừ :",
+                    options: ["Tái lập bộ nhiễm sắc thể lưỡng bội của loài người", "Xác lập giới tính của thai", "Xác định kích thước, trọng lượng của thai", "Hình thành hợp tử có 2n nhiễm sắc thể và phân cắt", "Hình thành hợp tử có 1/2 nhiễm sắc thể của bố và 1/2 nhiễm sắc thể của mẹ"],
+                    answer: "Xác định kích thước, trọng lượng của thai",
+                    explanation: "Kích thước và trọng lượng của thai được quyết định bởi nhiều yếu tố trong suốt quá trình phát triển chứ không phải tại thời điểm thụ tinh."
+                },
+                {
+                    question: "Vị trí của nội sản mạc:",
+                    options: ["Lót mặt trong nang niệu", "Hình thành từ phía bụng của bào thai", "Lót mặt trong buồng ối", "Lót bề mặt niêm mạc tử cung", "Lót bề mặt bánh rau"],
+                    answer: "Lót mặt trong buồng ối",
+                    explanation: "Nội sản mạc (màng ối) là lớp màng trong cùng bao bọc thai và nước ối."
+                },
+                {
+                    question: "Xác định câu đúng khi nói về vị trí của ngoại sản mạc:",
+                    options: [
+                        "Là phần niêm mạc tử cung phía trên vị trí trứng làm tổ",
+                        "Ngoại sản mạc tử cung - rau là phần ngoại sản mạc nằm giữa lớp cơ tử cung và trứng",
+                        "Ngoại sản mạc tử cung là phần ngoại sản mạc lót mặt trong tử cung và bề mặt của trứng đã làm tổ.",
+                        "Ngoại sản mạc là phần che phủ bề mặt buồng ối",
+                        "Bvà C đúng.Ngoại sản mạc chỉ có ở bánh rau"
+                    ],
+                    answer: "Ngoại sản mạc tử cung - rau là phần ngoại sản mạc nằm giữa lớp cơ tử cung và trứng",
+                    explanation: "Ngoại sản mạc tử cung-rau (decidua basalis) chính là phần nền để bánh rau phát triển và bám vào thành tử cung."
+                },
+                {
+                    question: "Thời điểm tinh trùng bắy đầu được sản sinh:",
+                    options: ["Từ trong bào thai", "Từ khi đứa trẻ ra đời", "Từ khi trẻ dậy thì", "Câu a, b đúng"],
+                    answer: "Từ khi trẻ dậy thì",
+                    explanation: "Quá trình sinh tinh trùng bắt đầu khởi động và diễn ra liên tục từ tuổi dậy thì ở nam giới."
+                },
+                {
+                    question: "Tế bào trước khi biệt hóa thành tinh trùng có bộ nhiễm sắc thể là:",
+                    options: [
+                        "Tinh nguyên bào: 46 XY",
+                        "Tinh bào I: 23 X hoặc 23 Y",
+                        "Tinh bào II: 23 X hoặc 23 Y",
+                        "Ở tinh nguyênbào là 46XY và ở tinh bào II là 23X hoặc 23Y"
+                    ],
+                    answer: "Ở tinh nguyênbào là 46XY và ở tinh bào II là 23X hoặc 23Y",
+                    explanation: "Tinh nguyên bào (tế bào mầm) có bộ NST 46,XY. Sau giảm phân I tạo tinh bào II có bộ NST 23,X hoặc 23,Y."
+                },
+                {
+                    question: "Noãn bào I có từ khi:",
+                    options: ["Từ khi đứa trẻ sinh ra", "Từ trong bào thai", "Từ khi dậy thì", "Từ khi mãn kinh"],
+                    answer: "Từ trong bào thai",
+                    explanation: "Các noãn bào I được hình thành từ trong bào thai và tồn tại ở trạng thái nghỉ cho đến tuổi dậy thì."
+                },
+                {
+                    question: "Xác định câu đúng về nơi giải phóng ra noãn bào: Noãn bào được phóng ra từ:",
+                    options: ["Nang Naboth", "Nang hoàng tuyến", "Nang De Graaf", "Nang hoàng thể"],
+                    answer: "Nang De Graaf",
+                    explanation: "Nang De Graaf là nang noãn trưởng thành, khi vỡ ra sẽ phóng thích noãn bào II, đây chính là hiện tượng rụng trứng."
+                },
+                {
+                    question: "Sau khi phóng noãn, noãn bào được hút vào vòi tử cung là do:",
+                    options: [
+                        "Tác động phối hợp của nhu động vòi tử cung và các nhung mao trong vòi tử cung",
+                        "Có luồng dịch trong ổ bụng luôn chuyển động về hướng loa vòi",
+                        "Sự co thắt cơ trơn của vòi tử cung, vai trò nội tiết tố",
+                        "Do sự phối hợp nhiều yếu tố tác động ở vòi tử cung và nội tiết"
+                    ],
+                    answer: "Do sự phối hợp nhiều yếu tố tác động ở vòi tử cung và nội tiết",
+                    explanation: "Đây là một quá trình phức tạp bao gồm nhu động của tua vòi, hoạt động của lông chuyển, luồng dịch phúc mạc và tác động của hormone."
+                },
+                {
+                    question: "Chọn câu đúng nhất khi xác định: Sự thụ tinh bình thường xảy ra khi:",
+                    options: [
+                        "Nhiều tinh trùng cùng chui qua màng trong suốt của noãn và cùng được thụ tinh",
+                        "Từ một đến hai tinh trùng chui qua màng trong suốt của noãn và cùng được thụ tinh",
+                        "Từ một đến ba tinh trùng chui qua màng trong suốt của noãn và cùng được thụ tinh",
+                        "Chỉ có một tinh trùng chui qua màng trong suốt của noãn và được thụ tinh"
+                    ],
+                    answer: "Chỉ có một tinh trùng chui qua màng trong suốt của noãn và được thụ tinh",
+                    explanation: "Bình thường chỉ có một tinh trùng thụ tinh cho một noãn. Sau khi tinh trùng đầu tiên xâm nhập, màng noãn sẽ có phản ứng để ngăn các tinh trùng khác."
+                },
+                {
+                    question: "Đầu tinh trùng chui vào noãn sẽ trở thành tiền nhân đực có bộ nhiễm sắc thể gồm:",
+                    options: [
+                        "n nhiễm sắc thể",
+                        "2n nhiễm sắc thể",
+                        "n nhiễm sắc thể và một nhiễm sắc thể giới tính Y",
+                        "n nhiễm sắc thể và một nhiễm sắc thể giới tính Y hoặc X"
+                    ],
+                    answer: "n nhiễm sắc thể và một nhiễm sắc thể giới tính Y hoặc X",
+                    explanation: "Tiền nhân đực chứa bộ NST đơn bội (n), bao gồm 22 NST thường và 1 NST giới tính X hoặc Y."
+                },
+                {
+                    question: "Khi nói về sự làm tổ của trứng, chọn một câu SAI:",
+                    options: [
+                        "Khi trứng làm tổ thì niêm mạc tử cung đã phát triển đầy đủ để đón trứng",
+                        "Trứng tiết ra một chất men làm tan loãng liên bào của niêm mạc tử cung để chìm vào niêm mạc tử cung",
+                        "Sau khi làm tổ xong, trung sản mạc biệt hóa thành nhiều lớp tế bào và hình thành những gai rau đầu tiên",
+                        "Sau khi làm tổ xong phôi thai bắt đầu phát triển"
+                    ],
+                    answer: "Sau khi làm tổ xong, trung sản mạc biệt hóa thành nhiều lớp tế bào và hình thành những gai rau đầu tiên",
+                    explanation: "Trung sản mạc (màng đệm) là cấu trúc của phôi, không phải của mẹ. Nó phát triển các gai rau để bám vào ngoại sản mạc của tử cung."
+                },
+                {
+                    question: "Vị trí làm tổ bình thường của trứng là:",
+                    options: ["Sừng tử cung", "Đáy thân tử cung", "Eo tử cung", "Buồng cổ tử cung"],
+                    answer: "Đáy thân tử cung",
+                    explanation: "Vị trí làm tổ lý tưởng nhất là ở mặt trước hoặc mặt sau của đáy thân tử cung, nơi có lớp nội mạc dày và giàu mạch máu."
+                },
+                {
+                    question: "Khi trứng làm tổ, niêm mạc tử cung phát triển thành:",
+                    options: ["Nội sản mạc", "Trung sản mạc", "Ngoại sản mạc tử cung", "Các gai rau"],
+                    answer: "Ngoại sản mạc tử cung",
+                    explanation: "Nội mạc tử cung khi có thai sẽ biến đổi và được gọi là ngoại sản mạc (màng rụng)."
+                },
+                {
+                    question: "Nội sản mạc phát triển từ:",
+                    options: ["Một số tế bào của lớp lá thai ngoài", "Một số tế bào của lớp lá thai giữa", "Một số tế bào của lớp lá thai trong", "Cả 3 câu trên đều đúng"],
+                    answer: "Một số tế bào của lớp lá thai ngoài",
+                    explanation: "Nội sản mạc (màng ối) có nguồn gốc từ lá thai ngoài (ngoại bì)."
+                },
+                {
+                    question: "Trong thời kỳ sắp xếp tổ chức của thai, người taphân biệt ngoại sản mạc:",
+                    options: [
+                        "Ngoại sản mạc chỉ liên quan đến trứng",
+                        "Ngoại sản mạc chỉ liên quan đến tử cung",
+                        "Ngoại sản mạc tử cung- rau xen kẽ giữa cơ tử cung và trứng",
+                        "Ngoại sản mạc tử cung, ngoại sản mạc trứng, ngoại sản mạc tử cung – rau."
+                    ],
+                    answer: "Ngoại sản mạc tử cung, ngoại sản mạc trứng, ngoại sản mạc tử cung – rau.",
+                    explanation: "Ngoại sản mạc được phân biệt thành 3 phần tùy theo vị trí tương quan với phôi: phần nền (tử cung-rau), phần bao (trứng) và phần thành (tử cung)."
+                },
+                {
+                    question: "Trong thời kỳ hoàn chỉnh tổ chức, thai nhi được nuôi dưỡng nhờ hệ tuần hoàn:",
+                    options: ["Hệ tuần hoàn nang rốn", "Hệ tuần hoàn nang niệu", "2 hệ tuần hoàn trên", "Hệ tuần hoàn thứ 3"],
+                    answer: "Hệ tuần hoàn nang niệu",
+                    explanation: "Hệ tuần hoàn nang niệu hay hệ tuần hoàn rau-thai là hệ thống chính thức đảm nhận việc nuôi dưỡng thai nhi trong giai đoạn sau."
+                },
+                {
+                    question: "Chọn CÂU SAI về đặc điểm của ngoại sản mạc trong thời kỳ hoàn chỉnh tổ chức của thai kỳ:",
+                    options: [
+                        "Chỉ phát triển phần ngoại sản mạc tử cung- rau",
+                        "Ngoại sản mạc tử cung – rau có 3 lớp",
+                        "Phát triển cả 3 phần ngoại sản mạc",
+                        "Ngoại sản mạc trứng và ngoại sản mạc tử cung teo dần và hợp lại với nhau"
+                    ],
+                    answer: "Phát triển cả 3 phần ngoại sản mạc",
+                    explanation: "Trong giai đoạn sau, chỉ có ngoại sản mạc tử cung-rau (nền) phát triển mạnh để tạo bánh rau, còn ngoại sản mạc trứng và tử cung sẽ teo đi."
+                },
+                {
+                    question: "Hãy xác định vị trí của các gai rau trong thời kỳ sắp xếp tổ chức:",
+                    options: ["Đáy tử cung", "Đoạn dưới tử cung", "Cổ tử cung", "Bao quanh trứng"],
+                    answer: "Bao quanh trứng",
+                    explanation: "Ban đầu, các gai rau (trung sản mạc) phát triển bao bọc xung quanh toàn bộ phôi nang."
+                },
+                {
+                    question: "Hãy chỉ ra câu SAI khi phát biểu về nhiệm vụ của các gai rau:",
+                    options: [
+                        "Gai rau dinh dưỡng: làm nhiệm vụ dinh dưỡng",
+                        "Gai rau bám: giữ cho bánh rau bám chắc vào niêm mạc tử cung",
+                        "Có gai rau vừa bám vừa dinh dưỡng",
+                        "Chỉ có gai rau dinh dưỡng làm nhiệm vụ nuôi dưỡng thai"
+                    ],
+                    answer: "Chỉ có gai rau dinh dưỡng làm nhiệm vụ nuôi dưỡng thai",
+                    explanation: "Tất cả các gai rau đều tham gia vào quá trình dinh dưỡng, nhưng một số gai đâm sâu hơn để thực hiện thêm chức năng bám."
+                },
+                {
+                    question: "Nhân của tinh trùng và nhân của noãn trở thành tiền nhân đực và tiền nhân cái khi đầu tinh trùng vào tới bào tương của noãn:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Đúng",
+                    explanation: "Sau khi xâm nhập, nhân tinh trùng và nhân noãn phình to ra, trở thành các tiền nhân trước khi hòa hợp."
+                },
+                {
+                    question: "Sự di trú của trứng bắt đầu ngay sau khi được thụ tinh:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Sai",
+                    explanation: "Sự di trú bắt đầu sau khi thụ tinh một thời gian, trong quá trình đó trứng cũng bắt đầu phân chia."
+                },
+                {
+                    question: "Hợp tử là một cấu trúc có 3 phần: noãn, nhân tinh trùng và nhân tế bào nang noãn:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Sai",
+                    explanation: "Hợp tử là kết quả của sự hợp nhất giữa noãn và tinh trùng, không bao gồm nhân tế bào nang noãn."
+                },
+                {
+                    question: "Sự thụ tinh thường xảy ra ở cổ tử cung:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Sai",
+                    explanation: "Sự thụ tinh thường xảy ra ở 1/3 ngoài vòi tử cung."
+                },
+                {
+                    question: "Noãn lúc nào cũng mang bộ nhiễm sắc thể X và Y:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Sai",
+                    explanation: "Noãn chỉ mang nhiễm sắc thể giới tính X."
+                },
+                {
+                    question: "Kết quả của sự thụ tinh là tái lập bộ nhiễm sắc thể đa bội:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Sai",
+                    explanation: "Kết quả là tái lập bộ nhiễm sắc thể lưỡng bội (2n), đặc trưng cho loài."
+                },
+                {
+                    question: "Một trong những điều kiện cần thiết để hợp tử làm tổ là nội mạc tử cung giàu mạch máu:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Đúng",
+                    explanation: "Nội mạc tử cung phải ở giai đoạn chế tiết, dày, sung huyết và giàu glycogen để cung cấp dinh dưỡng cho phôi."
+                },
+                {
+                    question: "Tinh trùng mang bộ nhiễm sắc thể X hoặc Y:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Đúng",
+                    explanation: "Nam giới tạo ra hai loại tinh trùng, mang X hoặc Y, quyết định giới tính của thai nhi."
+                },
+                {
+                    question: "Sự sinh tinh bắt đầu từ tuổi dậy thì:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Đúng",
+                    explanation: "Đây là thời điểm hệ sinh dục nam bắt đầu trưởng thành và sản xuất tinh trùng."
+                },
+                {
+                    question: "Sự sinh noãn của buồng trứng thai nhi bắt đầu từ khi thai còn trong bụng mẹ:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Đúng",
+                    explanation: "Quá trình tạo noãn bắt đầu từ rất sớm, nhưng bị gián đoạn và chỉ tiếp tục khi đến tuổi dậy thì."
+                },
+                {
+                    question: "Lá thai ngoài tạo thành hệ thần kinh, da và phần phụ của da:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Đúng",
+                    explanation: "Lá thai ngoài (ngoại bì) biệt hóa thành các cấu trúc tiếp xúc với môi trường bên ngoài như da, lông, tóc, móng và toàn bộ hệ thần kinh."
+                },
+                {
+                    question: "Lá thai trong tạo ra hệ thống cơ, hệ tuần hoàn:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Sai",
+                    explanation: "Lá thai giữa (trung bì) tạo ra hệ thống cơ, xương, tuần hoàn, tiết niệu, sinh dục. Lá thai trong (nội bì) tạo ra hệ tiêu hóa, hô hấp."
+                },
+                 // II. Câu hỏi mức độ hiểu
+                {
+                    question: "Một phụ nữ khỏe mạnh, kinh nguyệt đều đặn, chu kỳ kinh 36 ngày. Theo lý thuyết, ngày rụng trứng của cô ta có thể xảy ra vào ngày thứ mấy của chu kỳ kinh?",
+                    options: ["Ngày thứ 14", "Ngày thứ 16", "Ngày thứ 18", "Ngày thứ 20", "Ngày thứ 22"],
+                    answer: "Ngày thứ 22",
+                    explanation: "Giai đoạn hoàng thể (sau rụng trứng) thường cố định khoảng 14 ngày. Do đó, ngày rụng trứng = 36 - 14 = ngày thứ 22 của chu kỳ."
+                },
+                {
+                    question: "Chức năng sinh lý của hCG là để:",
+                    options: [
+                        "Khởi phát hành kinh",
+                        "Duy trì hoạt động hoàng thể, kích tích sản xuất các steroide sinh dục",
+                        "Duy trì hoạt động của bánh nhau",
+                        "Ức chế tuyến yên",
+                        "Kích thích giải phóng estrogen"
+                    ],
+                    answer: "Duy trì hoạt động hoàng thể, kích tích sản xuất các steroide sinh dục",
+                    explanation: "hCG (Human Chorionic Gonadotropin) được phôi tiết ra ngay sau khi làm tổ, có tác dụng duy trì hoàng thể thai nghén để tiếp tục sản xuất progesterone, giữ cho thai không bị bong."
+                },
+                {
+                    question: "Chọn câu không có trong chức năng của nước ối là:",
+                    options: [
+                        "Cung cấp nước cho thai",
+                        "Bảo vệ thai nhi tránh những va chạm, sang chấn",
+                        "Làm trơn ống sinh dục lúc chuyển dạ (sau khi ối vỡ) giúp cuộc đẻ dễ dàng",
+                        "Giúp bình chỉnh ngôi thai",
+                        "Chống sang chấn cho thai"
+                    ],
+                    answer: "Làm trơn ống sinh dục lúc chuyển dạ (sau khi ối vỡ) giúp cuộc đẻ dễ dàng",
+                    explanation: "Sau khi vỡ, nước ối chảy ra ngoài chứ không có tác dụng làm trơn. Việc làm trơn ống sinh dục chủ yếu do chất nhầy cổ tử cung và âm đạo."
+                },
+                {
+                    question: "Chất gây bắt đầu xuất hiện trên da thai nhi vào khoảng thời điểm nào của thai kỳ?",
+                    options: ["Sau tháng thứ ba", "Từ tuần lễ thứ 16 - 18", "Từ tuần lễ thứ 20 - 28", "Sau tuần lễ thứ 32", "Sau tuần lễ thứ 38"],
+                    answer: "Từ tuần lễ thứ 16 - 18",
+                    explanation: "Chất gây là một lớp sáp màu trắng bảo vệ da thai nhi khỏi tác động của nước ối, bắt đầu được hình thành từ khoảng tuần 16-18."
+                },
+                {
+                    question: "Về sinh lý nước ối, chọn một câu SAI trong các câu sau đây:",
+                    options: [
+                        "Sau tuần lễ thứ 20, nước ối được tái hấp thu một phần do thai nhi nuốt",
+                        "Nước ối cũng được tái hấp thu qua da thai nhi",
+                        "Nước ối có nguồn gốc từ khí - phế quản thai nhi",
+                        "Có sự trao đổi chất giữa mẹ và nước ối",
+                        "Có khả năng chống nhiễm khuẩn cho thai"
+                    ],
+                    answer: "Có khả năng chống nhiễm khuẩn cho thai",
+                    explanation: "Nước ối có tính kiềm nhẹ và một số yếu tố kháng khuẩn nhưng khả năng chống nhiễm khuẩn thực sự là do màng ối nguyên vẹn ngăn cách với môi trường bên ngoài."
+                },
+                {
+                    question: "Chọn một câu SAI trong các câu sau đây về tế bào cam:",
+                    options: [
+                        "Là những tế bào không nhân",
+                        "Tế bào bắt màu cam khi nhuộm với Bleu de Nil",
+                        "Bắt đầu xuất hiện rất sớm, ngay từ tuần thứ tư của thai kỳ",
+                        "Là một yếu tố có thể giúp định độ trưởng thành của thai kỳ",
+                        "Khi tỉ lệ trong nước ối nhỏ hơn 10% có thể nghĩ là thai nhỏ hơn 37 tuần"
+                    ],
+                    answer: "Bắt đầu xuất hiện rất sớm, ngay từ tuần thứ tư của thai kỳ",
+                    explanation: "Tế bào cam là tế bào thượng bì của thai bong ra, chứa lipid. Chúng xuất hiện muộn hơn trong thai kỳ, và tỉ lệ tăng dần theo tuổi thai, là một chỉ số đánh giá sự trưởng thành của thai."
+                },
+                {
+                    question: "Trong sự phát triển của bào thai, bộ phận sinh dục ngoài của thai nhi có thể được nhận thấy qua siêu âm rõ rệt từ thời điểm nào trở đi?",
+                    options: ["Tuần thứ 8", "Tuần thứ 12", "Tuần thứ 16", "Tuần thứ 20", "Tuần thứ 32"],
+                    answer: "Tuần thứ 16",
+                    explanation: "Trước tuần 12, bộ phận sinh dục ngoài của trai và gái khá giống nhau. Từ tuần 16 trở đi, sự khác biệt trở nên rõ ràng hơn và có thể xác định giới tính qua siêu âm."
+                },
+                {
+                    question: "Từ tuần lễ thứ 28 của thai kỳ, trung bình mỗi tháng trọng lượng thai nhi tăng bao nhiêu?",
+                    options: ["100 g", "250 g", "350 g", "500 g", "700 g"],
+                    answer: "700 g",
+                    explanation: "Ba tháng cuối là giai đoạn thai nhi phát triển cân nặng nhanh nhất, trung bình mỗi tháng tăng khoảng 700g."
+                },
+                {
+                    question: "Trong thai kỳ, lượng estrogen và progestérone chủ yếu do nhau thai tiết ra từ thời điểm nào?",
+                    options: [
+                        "Ngay từ những tuần đầu của thai kỳ",
+                        "Từ cuối tháng thứ nhất",
+                        "Bắt đầu từ ba tháng giữa của thai kỳ",
+                        "Từ ba tháng cuối",
+                        "Estrogen và progestérone chỉ do hoàng thể thai nghén tiết ra"
+                    ],
+                    answer: "Bắt đầu từ ba tháng giữa của thai kỳ",
+                    explanation: "Trong 3 tháng đầu, hoàng thể là nguồn cung cấp chính. Từ tháng thứ 4 (3 tháng giữa), bánh rau phát triển đủ lớn để đảm nhận vai trò này."
+                },
+                {
+                    question: "Chọn một câu SAI về dây rốn:",
+                    options: [
+                        "Trung bình dài 50 - 60 cm",
+                        "Dây rốn quá dài dễ dẫn đến dây rốn quấn cổ hoặc sa dây rốn khi ối vỡ",
+                        "Dây rốn chỉ có một động mạch rốn thường có liên quan đến những dị tật khác của thai nhi",
+                        "Rất dễ bị khô khi ra ngoài bọc ối",
+                        "Có những mạch máu nuôi dưỡng nhỏ chạy trong lớp thạch Wharton"
+                    ],
+                    answer: "Có những mạch máu nuôi dưỡng nhỏ chạy trong lớp thạch Wharton",
+                    explanation: "Dây rốn không có mạch máu nuôi dưỡng riêng, nó được nuôi dưỡng bằng cách thẩm thấu từ máu trong các mạch máu rốn."
+                },
+                {
+                    question: "Chọn một câu SAI về dây rốn:",
+                    options: [
+                        "Hệ thống mạch máu gồm hai động mạch và một tĩnh mạch",
+                        "Động mạch rốn dẫn máu đỏ từ nhau đến thai nhi",
+                        "Được bao bọc bên ngoài bởi lớp nội sản mạc",
+                        "Không có mạch máu nuôi dưỡng riêng",
+                        "Ở thai đủ tháng có chiều dài trung bình 50 - 60 cm"
+                    ],
+                    answer: "Động mạch rốn dẫn máu đỏ từ nhau đến thai nhi",
+                    explanation: "SAI. Tĩnh mạch rốn mới là mạch dẫn máu giàu oxy (máu đỏ) từ nhau đến thai. Hai động mạch rốn dẫn máu nghèo oxy từ thai về nhau."
+                },
+                {
+                    question: "Một dây rốn dài bất thường dễ dẫn đến hậu quả:",
+                    options: ["Viêm dây rốn", "Dây rốn quấn cổ, hoặc sa dây rốn", "Trướng tĩnh mạch dây rốn", "Dị dạng bẩm sinh", "Tất cả các câu trên đều đúng"],
+                    answer: "Dây rốn quấn cổ, hoặc sa dây rốn",
+                    explanation: "Dây rốn dài làm tăng nguy cơ bị thắt nút, quấn vào cổ hoặc các chi của thai, hoặc bị sa ra ngoài trước ngôi thai khi chuyển dạ."
+                },
+                {
+                    question: "hCG là chữ viết tắt của:",
+                    options: [
+                        "Hormone Concentré de la Grossesse",
+                        "Hypophyseal Chorionic Gonadotropin",
+                        "Human Chorionic Gonadotropin",
+                        "Hormone Cytotrophoblastique de la Grossesse",
+                        "Human Cytotrophoblastic Gonadotropin"
+                    ],
+                    answer: "Human Chorionic Gonadotropin",
+                    explanation: "Đây là tên đầy đủ của hormone thai kỳ, được các tế bào nuôi của phôi tiết ra."
+                },
+                {
+                    question: "Loại immunoglobulin nào qua nhau được để gây miễn nhiễm thụ động cho thai?",
+                    options: ["IgM", "IgA", "IgE", "IgG", "IgD"],
+                    answer: "IgG",
+                    explanation: "IgG là loại kháng thể duy nhất có thể đi qua hàng rào rau thai, giúp bảo vệ thai nhi trong những tháng đầu đời."
+                },
+                {
+                    question: "Trong thai kỳ, nguồn gốc chính của estriol trong nước tiểu thai phụ là:",
+                    options: [
+                        "Hợp bào nuôi nhau thai (Syncytiotrophoblaste)",
+                        "Tế bào nuôi nhau thai (Cytotrophoblaste)",
+                        "Tuyến thượng thận thai nhi",
+                        "Tuyến yên của người mẹ",
+                        "Buồng trứng của người mẹ"
+                    ],
+                    answer: "Tuyến thượng thận thai nhi",
+                    explanation: "Việc sản xuất estriol là một quá trình phức tạp cần sự phối hợp của cả mẹ, thai và rau. Trong đó, tiền chất chính được sản xuất từ tuyến thượng thận của thai nhi."
+                },
+                {
+                    question: "Sự thụ tinh bình thường là:",
+                    options: [
+                        "Sự kết hợp của 1 tinh trùng với 1 cực cầu I",
+                        "Sự kết hợp của 1 tinh trùng với 1 cực cầu II",
+                        "Sự kết hợp của 1 tinh trùng với 1 noãn bào I",
+                        "Sự kết hợp của 1 tinh trùng với 1 noãn bào II",
+                        "Sự kết hợp của 1 tinh trùng với 1 noãn trưởng thành"
+                    ],
+                    answer: "Sự kết hợp của 1 tinh trùng với 1 noãn bào II",
+                    explanation: "Noãn sau khi rụng đang ở giai đoạn noãn bào II. Nó chỉ hoàn thành nốt quá trình giảm phân II để trở thành noãn trưởng thành sau khi tinh trùng đã xâm nhập."
+                },
+                {
+                    question: "Sự di trú của trứng là:",
+                    options: [
+                        "Sự di chuyển của trứng từ vòi tử cung vào buồng tử cung",
+                        "Sự di chuyển của trứng từ buồng tử cung vào vòi tử cung",
+                        "Sự di chuyển của trứng từ vòi tử cung vào ổ bung",
+                        "Sự di chuyển tại chỗ của trứng"
+                    ],
+                    answer: "Sự di chuyển của trứng từ vòi tử cung vào buồng tử cung",
+                    explanation: "Đây là hành trình của hợp tử từ nơi thụ tinh (vòi tử cung) đến nơi làm tổ (buồng tử cung)."
+                },
+                {
+                    question: "Trứng di chuyển được là do:",
+                    options: [
+                        "Trứng tự di chuyển",
+                        "Trứng được cơ vòi tử cung co bóp và đẩy đi.",
+                        "Trứng được niêm mạc vòi tử cung đẩy đi.",
+                        "Trứng được luồng dịch từ phía loa vòi tử cung đẩy vào phía buồng tử cung.",
+                        "Trứng được cơ, niêm mạc vòi tử cung và luồng dịch từ phía loa vòi tử cung đẩy vào buồng tử cung."
+                    ],
+                    answer: "Trứng được cơ, niêm mạc vòi tử cung và luồng dịch từ phía loa vòi tử cung đẩy vào buồng tử cung.",
+                    explanation: "Sự di chuyển của trứng là kết quả của sự phối hợp nhịp nhàng giữa nhu động của cơ vòi tử cung và hoạt động của các lông chuyển trên bề mặt niêm mạc."
+                },
+                {
+                    question: "Trứng bắt đầu làm tổ ở niêm mạc buồng tử cung khi:",
+                    options: [
+                        "Vào đến buồng tử cung",
+                        "Vào đến buồng tử cung 1 - 2 ngày",
+                        "Vào đến buồng tử cung 2 - 3 ngày",
+                        "Vào đến buồng tử cung 3 - 4 ngày",
+                        "Vào đến buồng tử cung 4 - 5 ngày"
+                    ],
+                    answer: "Vào đến buồng tử cung 2 - 3 ngày",
+                    explanation: "Sau khi vào buồng tử cung, phôi nang cần khoảng 2-3 ngày 'lơ lửng' để phát triển và thoát khỏi màng trong suốt trước khi bám vào nội mạc tử cung."
+                },
+                {
+                    question: "Bình thường ở lỗ trong cổ tử cung màng thai có:",
+                    options: [
+                        "Ngoại sản mạc",
+                        "Trung sản mạc",
+                        "Nội sản mạc",
+                        "Ngoại sản mạc và trung sản mạc",
+                        "Trung sản mạc và nội sản mạc"
+                    ],
+                    answer: "Trung sản mạc và nội sản mạc",
+                    explanation: "Phần màng thai ở vị trí này bao gồm lớp nội sản mạc (màng ối) bên trong và lớp trung sản mạc (màng đệm) bên ngoài."
+                },
+                {
+                    question: "Ngoại sản mạc trứng và ngoại sản mạc tử cung:",
+                    options: [
+                        "Luôn dính vào nội sản mạc",
+                        "Luôn dính vào nhau",
+                        "Có một thời gian tách xa nhau sau đó dính vào nhau",
+                        "Luôn tách xa nhau."
+                    ],
+                    answer: "Có một thời gian tách xa nhau sau đó dính vào nhau",
+                    explanation: "Ban đầu, khi phôi còn nhỏ, có một khoang giữa ngoại sản mạc trứng (bao) và ngoại sản mạc tử cung (thành). Khi thai lớn lên, hai lớp này sẽ áp sát và dính vào nhau."
+                },
+                {
+                    question: "Cấu trúc nào sau đây không phải của noãn?",
+                    options: [
+                        "Nhân chứa bộ nhiễm sắc thể lưỡng bội",
+                        "Liềm ARN trong bào tương noãn",
+                        "Nhiều mucopolysacharide",
+                        "Nhiều Phosphatase alkalin",
+                        "Màng noãn có nhiều vi mao"
+                    ],
+                    answer: "Nhân chứa bộ nhiễm sắc thể lưỡng bội",
+                    explanation: "Noãn là giao tử, nên nhân của nó chứa bộ nhiễm sắc thể đơn bội (n)."
+                },
+                {
+                    question: "Khi hợp tử làm tổ bình thường có nghĩa là:",
+                    options: [
+                        "Xâm nhập sâu vào lớp cơ tử cung",
+                        "Xâm nhập sâu vào lớp niêm mạc của cổ tử cung",
+                        "Xâm nhập vào lớp niêm mạc của ống dẫn trứng",
+                        "Xâm nhập vào lớp niêm mạc của thân, đáy tử cung",
+                        "Xâm nhập vào lớp niêm mạc của sừng tử cung"
+                    ],
+                    answer: "Xâm nhập vào lớp niêm mạc của thân, đáy tử cung",
+                    explanation: "Hợp tử làm tổ bằng cách xâm nhập và vùi mình vào lớp chức năng của nội mạc tử cung ở vùng thân hoặc đáy."
+                },
+                {
+                    question: "Cấu tạo nào sau đây của nội mạc tử cung không phù hợp để hợp tử làm tổ:",
+                    options: [
+                        "Nội mạc tử cung giàu mạch máu",
+                        "Lớp đệm của nội mạc phù nề xung huyết",
+                        "Tuyến ống dài, cong queo, chứa nhiều dịch tiết",
+                        "Nhiều hạt glycogène tích luỹ trong tế bào tuyến",
+                        "Nhiều đại thực bào xuất hiện trong lớp đệm"
+                    ],
+                    answer: "Nhiều đại thực bào xuất hiện trong lớp đệm",
+                    explanation: "Sự xuất hiện nhiều đại thực bào là dấu hiệu của phản ứng viêm hoặc thoái triển của nội mạc tử cung (sắp hành kinh), không phải là môi trường thuận lợi cho sự làm tổ."
+                },
+                {
+                    question: "Chọn câu phù hợp nhất khi nói về các lá thai:",
+                    options: [
+                        "Lá thai ngoài xuất phát từ các tế bào mầm lớn",
+                        "Lá thai trong xuất phát từ các tế bào mầm bé",
+                        "Lá thai giữa được hình thành vào tuần thứ 3",
+                        "Lá thai ngoài xuất phát từ tế bào mầm bé",
+                        "Các tế bào mầm lớn tạo nên lá thai ngoài và lá thai giữa hình thành vào tuần thứ 3"
+                    ],
+                    answer: "Các tế bào mầm lớn tạo nên lá thai ngoài và lá thai giữa hình thành vào tuần thứ 3",
+                    explanation: "Giải thích sẽ được cập nhật sau."
+                },
+                {
+                    question: "Thời kỳ sắp xếp tổ chức của bào thai được tính từ:",
+                    options: [
+                        "Từ khi thụ tinh đến hết tháng thứ 3 của thai kỳ",
+                        "Từ đầu thời kỳ phôi thai",
+                        "Cuối thời kỳ phôi thai: Đã có phác hình của mắt, mũi, miệng, tai ngoài.",
+                        "Khi tứ chi có các ngón hoàn chỉnh",
+                        "Từ tháng thứ 5 của thai kỳ"
+                    ],
+                    answer: "Cuối thời kỳ phôi thai: Đã có phác hình của mắt, mũi, miệng, tai ngoài.",
+                    explanation: "Thời kỳ sắp xếp tổ chức (hay giai đoạn phôi) là giai đoạn hình thành các cơ quan, kết thúc vào khoảng tuần thứ 8, khi các bộ phận chính đã có phác hình."
+                },
+                {
+                    question: "Về vị trí,tinh trùng được sản sinh ra từ:",
+                    options: ["Từ tinh hoàn", "Từ mào tinh", "Từ các ống sinh tinh", "Từ túi tinh"],
+                    answer: "Từ các ống sinh tinh",
+                    explanation: "Các ống sinh tinh nằm bên trong tinh hoàn là nơi diễn ra quá trình sinh tinh."
+                },
+                {
+                    question: "Thời gian tinh trùng sống tối đa trong đường sinh dục nữ:",
+                    options: ["2 giờ", "1 ngày", "2-3ngày", "2-5 ngày"],
+                    answer: "2-3ngày",
+                    explanation: "Tinh trùng có thể sống và duy trì khả năng thụ tinh trong đường sinh dục nữ khoảng 2-3 ngày, đôi khi có thể lâu hơn."
+                },
+                {
+                    question: "Khi tinh trùng xâm nhập vào noãn bào, hiện tượng nào không xảy ra:",
+                    options: [
+                        "Sau khi đầu của tinh trùng vào màng trong của noãn, màng trong suốt trở nên đặc cứng lại để không cho các tinh trùng khác vào nữa",
+                        "Khi đến màng bào tương, cực đầu của tinh trùng mất đi và đuôi cũng ở ngoài",
+                        "Chỉ có nhân tinh trùng được vào trong bào tương của noãn",
+                        "Cả nhân và bào tương của tinh trùng và noãn đều hòa vào nhau ngay"
+                    ],
+                    answer: "Cả nhân và bào tương của tinh trùng và noãn đều hòa vào nhau ngay",
+                    explanation: "Quá trình này không diễn ra ngay lập tức. Cần thời gian để các tiền nhân hình thành trước khi chúng hòa hợp với nhau."
+                },
+                {
+                    question: "Sau khi thụ tinh, trứng di chuyển về buồng tử cung và phân chia ở vị trí:",
+                    options: [
+                        "Về đến buồng tử cung thì bắt đầu phân chia",
+                        "Lơ lửng tại buồng tử cung 48 giờ sau đó mới phân chia",
+                        "Trứng chìm vào bề dày của niêm mạc tử cung rồi phân chia",
+                        "Vừa di chuyển về buồng tử cung, vừa phân chia"
+                    ],
+                    answer: "Vừa di chuyển về buồng tử cung, vừa phân chia",
+                    explanation: "Quá trình phân chia (phân cắt) của hợp tử diễn ra đồng thời với quá trình di chuyển của nó trong vòi tử cung."
+                },
+                {
+                    question: "Người mẹ cảm nhận được cử động của thai bắt đầu vào khoảng thời gian nào của tuổi thai",
+                    options: ["Thai 14 tuần", "Thai 15 tuần", "Thai ≥16 tuần", "Thai 20 tuần"],
+                    answer: "Thai ≥16 tuần",
+                    explanation: "Với con so, thai máy thường cảm nhận được vào khoảng 18-20 tuần. Với con rạ, có thể sớm hơn, từ 16-18 tuần."
+                },
+                {
+                    question: "Xác định thành phần nào dưới đây có khả năng thụ tinh:",
+                    options: ["Noãn nguyên bào", "Noãn bào cấp I", "Noãn bào cấp II", "Cực cầu I", "Cực cầu II"],
+                    answer: "Noãn bào cấp II",
+                    explanation: "Noãn sau khi rụng trứng ở trạng thái noãn bào cấp II và đây là giai đoạn có khả năng được thụ tinh."
+                },
+                {
+                    question: "Sự phân chia của trứng bắt đầu ngay sau khi được thụ tinh:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Sai",
+                    explanation: "Sự phân chia đầu tiên diễn ra khoảng 30 giờ sau khi thụ tinh."
+                },
+                {
+                    question: "Thụ thai là sự làm tổ của trứng:",
+                    options: ["Đúng", "Sai"],
+                    answer: "Đúng",
+                    explanation: "Trong ngôn ngữ thường ngày và lâm sàng, 'thụ thai' thường được dùng để chỉ quá trình trứng đã làm tổ thành công và bắt đầu phát triển trong tử cung."
+                },
+                // III. Câu hỏi mức độ phân tích, áp dụng
+                {
+                    question: "Theo lý thuyết, từ túi cùng sau âm đạo, tinh trùng phải mất một khoảng thời gian bao lâu để đến được nơi thụ tinh (1/3 ngoài vòi tử cung)?",
+                    options: ["20 - 40 phút", "40 - 60 phút", "90 - 120 phút", "2 giờ - 4 giờ", "Khoảng 12 giờ"],
+                    answer: "90 - 120 phút",
+                    explanation: "Đây là khoảng thời gian trung bình để tinh trùng khỏe mạnh di chuyển quãng đường từ âm đạo, qua tử cung để đến vòi tử cung."
+                },
+                {
+                    question: "Khi một tinh trùng đã vào được bên trong của noãn, chất nào sau đây được xem là có tác dụng thay đổi cấu trúc màng bao noãn khiến cho các tinh trùng khác không qua được nữa?",
+                    options: ["Men Hyaluronidase", "Men Protease", "Men Neuramidase", "Chất Fertilysine", "Chất Pré-albumine"],
+                    answer: "Chất Fertilysine",
+                    explanation: "Sự tương tác giữa fertilizin của noãn và antifertilizin của tinh trùng gây ra phản ứng vỏ, làm thay đổi điện tích màng noãn và làm cứng màng trong suốt, ngăn chặn sự đa thụ tinh."
+                },
+                {
+                    question: "Tất cả những câu sau đây về sự thay đổi của tinh trùng trong quá trình di chuyển và thụ tinh đều đúng, NGOẠI TRỪ:",
+                    options: [
+                        "Tại ống cổ tử cung, tinh trùng di chuyển được chủ yếu nhờ vào sự co thắt các thớ cơ âm đạo và tử cung",
+                        "Tỉ lệ các tinh trùng không bình thường ngày càng giảm khi đến gần vị trí thụ tinh",
+                        "Từ khoảng 200 - 300 triệu tinh trùng lúc xuất tinh, chỉ còn khoảng 5 - 7 tinh trùng đến sát được noãn tại điểm thụ tinh",
+                        "Khả năng thụ tinh của tinh trùng sẽ hết trước khả năng di động của tinh trùng",
+                        "Đầu tinh trùng (acrosome) có chứa các men cần thiết giúp cho hiện tượng khả năng hóa của tinh trùng"
+                    ],
+                    answer: "Tại ống cổ tử cung, tinh trùng di chuyển được chủ yếu nhờ vào sự co thắt các thớ cơ âm đạo và tử cung",
+                    explanation: "Sự co thắt của tử cung và âm đạo có hỗ trợ, nhưng sự di chuyển của tinh trùng chủ yếu là nhờ vào hoạt động của đuôi. Tại cổ tử cung, chất nhầy đóng vai trò quan trọng trong việc chọn lọc và dẫn đường."
+                },
+                {
+                    question: "Loại men hoặc chất nào có khả năng giúp tinh trùng xuyên qua các tế bào hạt và màng trong bao quanh noãn để xâm nhập vào bên trong noãn là:",
+                    options: ["Hyaluronidase", "Neuramidase", "Phospholipidase", "Chất Fertilysine", "iProtease"],
+                    answer: "Hyaluronidase",
+                    explanation: "Hyaluronidase do tinh trùng tiết ra có tác dụng phân hủy axit hyaluronic, chất kết dính các tế bào hạt của lớp vành tia, mở đường cho tinh trùng tiến vào."
+                },
+                {
+                    question: "Vào cuối thai kỳ, pH của nước ối vào khoảng:",
+                    options: ["3,5 - 4,2", "4,5 - 5,2", "5,5 - 5,8", "6,0 - 6,5", "7,1 - 7,3"],
+                    answer: "7,1 - 7,3",
+                    explanation: "Nước ối có pH kiềm nhẹ, khác với môi trường axit của âm đạo. Đây là một đặc điểm để chẩn đoán ối vỡ."
+                },
+                {
+                    question: "Theo cách tính của Haase, ta có thể phỏng đoán chiều dài (tính bằng cm) của thai nhi trong 5 tháng cuối của thai kỳ dựa vào công thức nào?",
+                    options: [
+                        "Chiều dài = số tháng x 2",
+                        "Chiều dài = số tháng x 5",
+                        "Chiều dài = (số tháng + 3) x 2",
+                        "Chiều dài = (số tháng : 4) +1",
+                        "Chiều dài = (số tháng + 15) x 2"
+                    ],
+                    answer: "Chiều dài = số tháng x 5",
+                    explanation: "Quy tắc Haase: Trong 5 tháng đầu, chiều dài (cm) = (số tháng)^2. Trong 5 tháng cuối, chiều dài (cm) = số tháng x 5."
+                },
+                {
+                    question: "Mô tả nào sau đây đúng nhất cho một bánh nhau và dây rốn bình thường, ở thai đủ ngày:",
+                    options: [
+                        "Phân thành múi ở phía con, nặng 800 g, có ba mạch máu rốn",
+                        "Phân thành múi ở phía mẹ, nặng 800 g, có hai mạch máu rốn",
+                        "Phân thành múi ở phía mẹ, nặng 350 g, có ba mạch máu rốn",
+                        "Phân thành múi ở phía con, nặng 500 g, có ba mạch máu rốn",
+                        "Phân thành múi ở phía mẹ, nặng 500 g, có ba mạch máu rốn"
+                    ],
+                    answer: "Phân thành múi ở phía mẹ, nặng 500 g, có ba mạch máu rốn",
+                    explanation: "Bánh nhau bình thường nặng khoảng 500g, mặt phía mẹ (bám vào tử cung) được chia thành các múi nhau, và dây rốn có 3 mạch máu (2 động mạch, 1 tĩnh mạch)."
+                },
+                {
+                    question: "Yếu tố nào sau đây không thể qua được hàng rào gai nhau:",
+                    options: ["Các sinh tố nhóm B và C", "Các chất có trọng lượng phân tử dưới 500", "Siêu vi khuẩn", "Kháng thể loại IgG", "Kháng thể loại IgM"],
+                    answer: "Kháng thể loại IgM",
+                    explanation: "IgM có cấu trúc phân tử lớn (pentamer), không thể đi qua hàng rào rau thai, khác với IgG là một monomer."
+                },
+                {
+                    question: "Về sự trao đổi chất tại bánh nhau, chọn một câu ĐÚNG NHẤT sau đây:",
+                    options: [
+                        "Có sự tách biệt tuyệt đối giữa máu mẹ và máu thai",
+                        "Có sự hòa lẫn hoàn toàn giữa máu mẹ và máu thai",
+                        "Máu mẹ có thể qua màng gai nhau hòa với máu thai nhưng không có hiện tượng ngược lại",
+                        "Các phân tử có kích thước lớn qua được màng gai nhau dễ dàng",
+                        "Các phân tử có kích thước nhỏ và vài tế bào máu có thể qua được màng gai nhau"
+                    ],
+                    answer: "Các phân tử có kích thước nhỏ và vài tế bào máu có thể qua được màng gai nhau",
+                    explanation: "Mặc dù máu mẹ và máu thai không hòa lẫn trực tiếp, hàng rào rau thai không phải là tuyệt đối. Các phân tử nhỏ, chất dinh dưỡng, kháng thể IgG, và một lượng rất nhỏ tế bào máu có thể đi qua."
+                },
+                {
+                    question: "Để có thể đạt được sự thụ tinh, số lượng tinh trùng dị dạng tinh trùng cho phép tối đa là:",
+                    options: ["5%", "10%", "15%", "20%", "30%"],
+                    answer: "30%",
+                    explanation: "Theo tiêu chuẩn của WHO, một mẫu tinh dịch được coi là bình thường khi có ít nhất 4% tinh trùng có hình dạng bình thường, tức là tỉ lệ dị dạng có thể lên tới 96%. Tuy nhiên, trong bối cảnh các lựa chọn này, 30% dị dạng (70% bình thường) là một ngưỡng rất tốt. (Lưu ý: câu hỏi và đáp án có thể dựa trên tiêu chuẩn cũ)."
+                },
+                {
+                    question: "Tất cả các bộ phận của thai được hình thành từ:",
+                    options: ["1 lá thai", "3 lá thai", "2 lá thai", "4 lá thai"],
+                    answer: "3 lá thai",
+                    explanation: "Toàn bộ cơ thể thai nhi được biệt hóa và phát triển từ 3 lá phôi cơ bản: ngoại bì, trung bì và nội bì."
+                },
+                {
+                    question: "Trung sản mạc được tạo thành từ:",
+                    options: ["Các tế bào mầm to", "Các tế bào mầm to và mầm nhỏ", "Các tế bào mầm nhỏ", "Các tế bào của lá thai ngoài", "Các tế bào của lá thai trong"],
+                    answer: "Các tế bào mầm nhỏ",
+                    explanation: "Giải thích sẽ được cập nhật sau."
+                },
+                {
+                    question: "Cấu tạo của một gai rau gồm:",
+                    options: ["Một loại tế bào", "Hai loại tế bào", "Ba loại tế bào", "Bốn ô tế bào"],
+                    answer: "Hai loại tế bào",
+                    explanation: "Gai rau được bao phủ bởi hai lớp tế bào nuôi: lớp hợp bào nuôi (syncytiotrophoblast) ở ngoài và lớp tế bào nuôi (cytotrophoblast) ở trong."
+                },
+                {
+                    question: "Bánh rau được cấu tạo từ các tổ chức có nguồn gốc:",
+                    options: ["Từ nội sản mạc", "Từ trung sản mạc", "Từ ngoại sản mạc", "Từ trung sản mạc và ngoại sản mạc", "Từ trung sản mạc và nội sản mạc"],
+                    answer: "Từ trung sản mạc và ngoại sản mạc",
+                    explanation: "Bánh rau được hình thành từ sự kết hợp giữa phần của phôi (trung sản mạc đệm) và phần của mẹ (ngoại sản mạc tử cung-rau)."
+                },
+                {
+                    question: "Trong hồ huyết có:",
+                    options: ["Một loại gai rau", "Hai loại gai rau", "Ba loại gai rau", "Bốn loại gai rau"],
+                    answer: "Hai loại gai rau",
+                    explanation: "Hồ huyết là nơi máu mẹ lưu thông, trong đó có các gai rau tự do (dinh dưỡng) và gai rau bám (cố định) ngâm mình để trao đổi chất."
+                },
+                {
+                    question: "Chọn câu ĐÚNG nhất khi nói về nguồn gốc của các bộ phận cơ thể người:",
+                    options: [
+                        "Da, hệ cơ và hệ xương xuất phát từ lá thai ngoài",
+                        "Hệ tiêu hóa và hệ hô hấp xuất phát từ lá thai giữa",
+                        "Hệ thần kinh và hệ tuần hoàn xuất phát từ lá thai trong",
+                        "Da và hệ thần kinh xuất phát từ lá thai ngoài",
+                        "Hệ hô hấp, hệ tiêu hóa, và hệ tiết niệu xuất phát từ lá thai giữa"
+                    ],
+                    answer: "Da và hệ thần kinh xuất phát từ lá thai ngoài",
+                    explanation: "ĐÚNG. Lá thai ngoài (ngoại bì) tạo ra da, các phần phụ của da và toàn bộ hệ thần kinh."
+                },
+                {
+                    question: "Thời gian để tinh trùng xâm nhập vào noãn và phát triển thành hợp tử có 2 tế bào:",
+                    options: ["20 – 40 phút", "90 – 120 phút", "2 giờ – 4 giờ", "Hơn một ngày"],
+                    answer: "Hơn một ngày",
+                    explanation: "Sự xâm nhập diễn ra tương đối nhanh, nhưng quá trình hình thành tiền nhân, hòa hợp và hoàn thành lần phân bào đầu tiên để tạo thành 2 tế bào mất khoảng 30 giờ."
+                },
+                {
+                    question: "Sau khi thụ tinh, trứng làm tổ vào niêm mạc tử cung vào khoảng thời gian:",
+                    options: [
+                        "Ngày thứ 12 -13 của vòng kinh",
+                        "Ngày thứ 17-18 của vòng kinh",
+                        "Ngày thứ 20- 22 của vòng kinh",
+                        "Ngày thứ 25 - 26 của vòng kinh"
+                    ],
+                    answer: "Ngày thứ 20- 22 của vòng kinh",
+                    explanation: "Rụng trứng xảy ra vào ngày 14. Thụ tinh ngay sau đó. Trứng di chuyển và làm tổ khoảng 6-8 ngày sau thụ tinh, tức là vào khoảng ngày 20-22 của chu kỳ kinh."
+                },
+                {
+                    question: "Thời kỳ hoàn chỉnh tổ chức của thai là:",
+                    options: [
+                        "Từ lúc thụ tinh đến khi thai đủ tháng",
+                        "Từ tháng thứ nhất đến khi thai đủ tháng",
+                        "Từ tháng thứ hai đến khi thai đủ tháng",
+                        "Từ tháng thứ ba đến khi thai đủ tháng"
+                    ],
+                    answer: "Từ tháng thứ ba đến khi thai đủ tháng",
+                    explanation: "Thời kỳ hoàn chỉnh tổ chức (giai đoạn thai nhi) bắt đầu từ tuần thứ 9 (đầu tháng thứ 3) cho đến khi sinh. Giai đoạn này chủ yếu là sự lớn lên và hoàn thiện chức năng của các cơ quan đã được hình thành."
+                },
+                {
+                    question: "Một tinh dịch đồ được đánh giá là tốt khi mức độ dao động của tinh trùng đạt được sau xuất tinh một giờ:",
+                    options: ["30%", "50%", "60%", "80%", "100%"],
+                    answer: "60%",
+                    explanation: "Theo nhiều tiêu chuẩn, độ di động tiến tới của tinh trùng (loại A+B) nên đạt trên 32-40% là bình thường. 60% là một chỉ số rất tốt."
+                }
+            ];
+
+            const quizContainer = document.getElementById('quiz-container');
+            const submitBtn = document.getElementById('submit-btn');
+            const retryBtn = document.getElementById('retry-btn');
+            const resultsContainer = document.getElementById('results-container');
+            const scoreText = document.getElementById('score-text');
+
+            function renderQuiz() {
+                let quizHTML = '';
+                quizData.forEach((item, index) => {
+                    quizHTML += `
+                        <div class="quiz-card bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                            <p class="font-semibold text-lg mb-4 text-gray-900">${index + 1}. ${item.question}</p>
+                            <div class="space-y-3" id="q${index}">
+                    `;
+                    item.options.forEach(option => {
+                        quizHTML += `
+                            <div class="quiz-option">
+                                <input type="radio" id="q${index}_${option}" name="q${index}" value="${option}" class="hidden">
+                                <label for="q${index}_${option}" class="block w-full p-4 rounded-lg border-2 border-gray-200 cursor-pointer hover:bg-sky-50 hover:border-sky-300 transition-colors duration-200">
+                                    ${option}
+                                </label>
+                            </div>
+                        `;
+                    });
+                    quizHTML += `
+                            </div>
+                            <div id="explanation-${index}" class="mt-4 p-4 rounded-md bg-blue-50 text-blue-800 border-l-4 border-blue-500 hidden">
+                                <strong>Giải thích:</strong> ${item.explanation || 'Sẽ được cập nhật sớm.'}
+                            </div>
+                        </div>
+                    `;
+                });
+                quizContainer.innerHTML = quizHTML;
+            }
+
+            function showResults() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                let score = 0;
+                quizData.forEach((item, index) => {
+                    const questionGroup = document.getElementById(`q${index}`);
+                    const selectedOption = questionGroup.querySelector('input[name="q' + index + '"]:checked');
+                    const optionsLabels = questionGroup.querySelectorAll('label');
+                    const explanationDiv = document.getElementById(`explanation-${index}`);
+
+                    optionsLabels.forEach(label => {
+                        const input = document.getElementById(label.getAttribute('for'));
+                        input.disabled = true; 
+
+                        if (label.innerText.trim() === item.answer.trim()) {
+                            label.classList.add('correct-answer');
+                        }
+                    });
+
+                    if (selectedOption) {
+                        const selectedLabel = document.querySelector(`label[for="${selectedOption.id}"]`);
+                        selectedLabel.classList.add('user-selected');
+                        if (selectedOption.value.trim() === item.answer.trim()) {
+                            score++;
+                        } else {
+                            selectedLabel.classList.add('wrong-answer');
+                        }
+                    }
+                    
+                    explanationDiv.classList.remove('hidden');
+                });
+
+                scoreText.innerText = `Bạn đã trả lời đúng ${score} trên ${quizData.length} câu`;
+                resultsContainer.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+                retryBtn.classList.remove('hidden');
+            }
+
+            function resetQuiz() {
+                 window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                quizData.forEach((item, index) => {
+                    const radioButtons = document.querySelectorAll(`input[name="q${index}"]`);
+                    radioButtons.forEach(radio => {
+                        radio.checked = false;
+                        radio.disabled = false;
+                    });
+
+                    const labels = document.querySelectorAll(`#q${index} label`);
+                    labels.forEach(label => {
+                        label.classList.remove('correct-answer', 'wrong-answer', 'user-selected');
+                    });
+                     const explanationDiv = document.getElementById(`explanation-${index}`);
+                    explanationDiv.classList.add('hidden');
+                });
+                
+                resultsContainer.classList.add('hidden');
+                retryBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            }
+
+            submitBtn.addEventListener('click', showResults);
+            retryBtn.addEventListener('click', resetQuiz);
+
+            renderQuiz();
+        });
+    </script>
+
+</body>
+</html>
+
